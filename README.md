@@ -1,16 +1,10 @@
 <div align="center">
 
-<a href="https://zealotch.github.io">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=1200&color=38BDF8&center=true&vCenter=true&width=720&height=48&lines=zealotch%40portfolio%3A~%24+.%2Finit+--v2;CS+Student+%2F%2F+Extensions%2C+Utilities+%26+Automation;Live+at+zealotch.github.io" alt="zealotch@portfolio:~$" />
-</a>
+<a href="https://zealotch.github.io"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=2600&pause=1200&color=F4F4F5&center=true&vCenter=true&width=720&height=48&lines=zealotch%40portfolio%3A~%24+.%2Finit+--v2;CS+Student+%2F%2F+Extensions%2C+Utilities+%26+Automation;Live+at+zealotch.github.io" alt="zealotch@portfolio:~$" /></a>
 
 <p>
-  <a href="https://zealotch.github.io">
-    <img src="https://img.shields.io/badge/live-zealotch.github.io-38bdf8?style=flat-square&labelColor=09090b" alt="Live Site" />
-  </a>
-  <a href="https://github.com/Zealotch/zealotch.github.io/actions/workflows/deploy.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/Zealotch/zealotch.github.io/deploy.yml?branch=main&label=deploy&style=flat-square&labelColor=09090b&color=34d399" alt="Deploy Status" />
-  </a>
+  <a href="https://zealotch.github.io"><img src="https://img.shields.io/badge/live-zealotch.github.io-38bdf8?style=flat-square&labelColor=09090b" alt="Live Site" /></a>
+  <a href="https://github.com/Zealotch/zealotch.github.io/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/Zealotch/zealotch.github.io/deploy.yml?branch=main&label=deploy&style=flat-square&labelColor=09090b&color=34d399" alt="Deploy Status" /></a>
 </p>
 
 <p>
@@ -23,61 +17,58 @@
 
 <br />
 
-<a href="https://zealotch.github.io">
-  <img src=".github/assets/preview.png" alt="Zealotch Portfolio v2.0 Preview" width="100%" />
-</a>
+<a href="https://zealotch.github.io"><img src=".github/assets/preview.png" alt="zealotch.github.io preview" width="100%" /></a>
 
 </div>
 
 ---
 
-<details open>
-<summary><code>$ cat mission.txt</code></summary>
+Source code for my personal portfolio at [zealotch.github.io](https://zealotch.github.io), built with Astro, Tailwind CSS, GSAP, and Lenis. It pairs an interactive terminal hero with scroll-driven project breakdowns, hobby clips, and quick contact links.
 
-<br />
+### Featured Projects
 
-Personal portfolio **v2.0** for **Zealotch** — a minimalist dark-mode scrollytelling site engineered for speed, low JS overhead, and restrained motion.
+| Project | What it does |
+| :--- | :--- |
+| [**ImmerseTL**](https://github.com/Zealotch/ImmerseTL) | YouTube subtitle translator extension |
+| [**TransChat**](https://github.com/Zealotch/TransChat) | YouTube live chat & comment translator |
+| [**MediaForge**](https://github.com/Zealotch/MediaForge) | Desktop GUI for yt-dlp & FFmpeg |
+| [**AetherSleep**](https://github.com/Zealotch/AetherSleep) | Scheduled sleep & hibernate utility |
 
-- **Interactive Terminal Hero (`HeroTerminal.astro`):** Working shell input with `help`, `whoami`, `projects`, `stack`, and `clear`, keyboard command history (`↑`/`↓`), and one-tap quick-command chips for mobile.
-- **Mood-Morphing Scrollytelling (`ProjectStage.astro` + `ProjectModal.astro`):** Desktop sticky split-screen powered by GSAP `ScrollTrigger` (`gsap.matchMedia()`) that smoothly morphs `--accent-glow` per project, paired with a schema-validated Astro Content Collection (`src/content/projects/*.json`) and an accessible detail modal.
-- **Late Night Interests (`BentoHobbies.astro`):** Asymmetric Bento grid backed by lightweight H.264 looping MP4s (`~1.8 MB` total, down from `16.7 MB` GIFs) with subtle grayscale-to-color hover transitions.
-- **Live Context & Accessibility (`LiveClockWidget.astro`):** Real-time `Asia/Jakarta` (WIB) clock with `IntersectionObserver` footer anti-overlap and full `@media (prefers-reduced-motion: reduce)` handling.
-
-</details>
+---
 
 <details>
-<summary><code>$ ls -la ./architecture</code></summary>
+<summary><strong>Architecture &amp; folder layout</strong></summary>
 
 <br />
 
-| Layer | Technology |
+| Layer | Stack |
 | :--- | :--- |
-| Framework | Astro 7 (Static Site Generation, Content Layer API) |
-| Styling | Tailwind CSS v4 (`@tailwindcss/vite`), `Plus Jakarta Sans` & `JetBrains Mono` |
-| Motion & Scroll | GSAP (`ScrollTrigger`) synchronized with Lenis via `gsap.ticker` |
-| Type Safety | TypeScript Strict + Zod schema validation (`astro/zod`) |
-| CI / CD | GitHub Actions (`deploy.yml`) → GitHub Pages |
+| Framework | Astro 7 (static output, Content Layer API) |
+| Styling | Tailwind CSS v4, Plus Jakarta Sans & JetBrains Mono |
+| Motion | GSAP ScrollTrigger synced with Lenis |
+| Validation | TypeScript strict + Zod schemas |
+| Deployment | GitHub Actions → GitHub Pages |
 
 ```text
 zealotch.github.io/
 ├── .github/
-│   ├── assets/preview.png           # Repository preview image
-│   └── workflows/deploy.yml         # Auto-build & deploy to GitHub Pages
+│   ├── assets/preview.png
+│   └── workflows/deploy.yml
 ├── public/
 │   ├── favicon.svg
-│   └── media/                       # Project icons & lightweight hobby MP4s
+│   └── media/
 └── src/
     ├── components/
-    │   ├── Navbar.astro             # Sticky nav + active section observer
-    │   ├── LiveClockWidget.astro    # Real-time WIB clock + footer fade
-    │   ├── HeroTerminal.astro       # 2-column hero + interactive shell
-    │   ├── ProjectStage.astro       # Sticky split-screen scrollytelling
-    │   ├── ProjectModal.astro       # Accessible project detail modal
-    │   ├── BentoHobbies.astro       # Asymmetric bento interests grid
-    │   └── FooterContact.astro      # GitHub, Discord & Email click-to-copy
-    ├── content/projects/*.json      # Project entries (1 JSON per project)
-    ├── content.config.ts            # Astro Content Layer Zod schema
-    ├── layouts/BaseLayout.astro     # SEO meta, ambient glow, Lenis + GSAP
+    │   ├── Navbar.astro
+    │   ├── LiveClockWidget.astro
+    │   ├── HeroTerminal.astro
+    │   ├── ProjectStage.astro
+    │   ├── ProjectModal.astro
+    │   ├── BentoHobbies.astro
+    │   └── FooterContact.astro
+    ├── content/projects/*.json
+    ├── content.config.ts
+    ├── layouts/BaseLayout.astro
     ├── pages/index.astro
     └── styles/global.css
 ```
@@ -85,7 +76,7 @@ zealotch.github.io/
 </details>
 
 <details>
-<summary><code>$ npm run dev</code></summary>
+<summary><strong>Run locally</strong></summary>
 
 <br />
 
@@ -96,19 +87,19 @@ npm install
 npm run dev
 ```
 
-Verification & production preview:
+To type-check and preview the production build:
 
 ```bash
 npx astro check && npm run build
 npm run preview
 ```
 
-> Adding a new project only requires dropping a JSON file into `src/content/projects/` matching the schema in `src/content.config.ts`.
+New projects can be added by creating a JSON file inside `src/content/projects/` matching the schema in `src/content.config.ts`.
 
 </details>
 
 ---
 
 <div align="center">
-  <sub><code>zealotch.github.io</code> · Built with Astro, Tailwind CSS, GSAP &amp; Lenis</sub>
+  <a href="https://zealotch.github.io">zealotch.github.io</a> · <a href="https://github.com/Zealotch">GitHub</a>
 </div>
