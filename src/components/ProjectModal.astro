@@ -75,13 +75,15 @@ const serializedProjects = JSON.stringify(projects);
     >
       <div
         id="modal-media-wrap"
-        class="hidden items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-[#09090b] p-5"
+        class="hidden items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-[#09090b] p-6"
       >
-        <img
-          id="modal-project-media"
-          alt=""
-          class="max-h-44 w-auto rounded-xl object-contain"
-        />
+        <div class="flex h-32 w-32 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0b0f17]/85 p-2.5 shadow-xl shadow-black/50 sm:h-36 sm:w-36">
+          <img
+            id="modal-project-media"
+            alt=""
+            class="h-full w-full rounded-xl object-contain"
+          />
+        </div>
       </div>
 
       <div>
@@ -215,8 +217,8 @@ const serializedProjects = JSON.stringify(projects);
     if (mediaWrap && mediaImg) {
       if (project.media) {
         mediaImg.src = project.media;
-        mediaImg.alt = `${project.title} preview`;
-        mediaWrap.style.background = `radial-gradient(circle at 50% 40%, ${project.accentColor}22 0%, transparent 72%)`;
+        mediaImg.alt = `${project.title} icon`;
+        mediaWrap.style.background = `radial-gradient(circle at 50% 40%, ${project.accentColor}26 0%, transparent 72%)`;
         mediaWrap.classList.remove('hidden');
         mediaWrap.classList.add('flex');
       } else {

@@ -15,6 +15,7 @@
   "accentColor": "#818cf8",
   "version": "v2.0.0",
   "repoUrl": "https://github.com/Zealotch/TransChat",
+  "media": "/media/transchat.png",
   "highlights": [
     "Translates YouTube live chat, comment threads, video titles, and descriptions in place",
     "Dual translation backends supporting Google Translate and Gemini API",

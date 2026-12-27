@@ -102,8 +102,8 @@ const resolvedHobbies = hobbies.map((hobby) => ({
                 loop
                 muted
                 playsinline
-                preload="metadata"
-                class="h-full w-full object-cover opacity-55"
+                preload="auto"
+                class="h-full w-full object-cover opacity-60"
               />
             ) : hobby.media?.type === 'image' ? (
               <img
@@ -229,11 +229,31 @@ const resolvedHobbies = hobbies.map((hobby) => ({
 </style>
 
 <script>
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    document.querySelectorAll<HTMLVideoElement>('[data-bento-video]').forEach((video) => {
-      video.pause();
-      video.removeAttribute('autoplay');
+  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-bento-video]'));
+
+  const ensurePlay = (video: HTMLVideoElement) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+    const promise = video.play();
+    if (promise) {
+      promise.catch(() => {});
+    }
+  };
+
+  videos.forEach((video) => {
+    ensurePlay(video);
+    video.addEventListener('loadeddata', () => {
+      if (video.paused) ensurePlay(video);
     });
-  }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      videos.forEach((video) => {
+        if (video.paused) ensurePlay(video);
+      });
+    }
+  });
 </script>

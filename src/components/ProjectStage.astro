@@ -44,12 +44,19 @@ const formatIndex = (idx: number) => String(idx + 1).padStart(2, '0');
                 >
                   {project.media ? (
                     <div class="relative flex h-full w-full items-center justify-center">
-                      <img
-                        src={project.media}
-                        alt={`${project.title} preview`}
-                        loading="lazy"
-                        class="max-h-44 w-auto rounded-2xl border border-white/[0.08] object-contain shadow-xl shadow-black/50"
+                      <div
+                        class="pointer-events-none absolute h-36 w-36 rounded-full blur-2xl opacity-30"
+                        style={`background-color: ${project.accentColor};`}
+                        aria-hidden="true"
                       />
+                      <div class="relative flex h-40 w-40 items-center justify-center rounded-3xl border border-white/[0.08] bg-[#0b0f17]/80 p-3 shadow-2xl shadow-black/60 backdrop-blur-sm">
+                        <img
+                          src={project.media}
+                          alt={`${project.title} icon`}
+                          decoding="async"
+                          class="h-full w-full rounded-2xl object-contain"
+                        />
+                      </div>
                     </div>
                   ) : (
                     <div class="flex h-full w-full flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0b0f17]/95 p-4 font-mono text-xs shadow-inner">
@@ -214,12 +221,14 @@ const formatIndex = (idx: number) => String(idx + 1).padStart(2, '0');
                 style={`background: radial-gradient(circle at 50% 35%, ${project.accentColor}22 0%, transparent 72%);`}
               >
                 {project.media ? (
-                  <img
-                    src={project.media}
-                    alt={`${project.title} preview`}
-                    loading="lazy"
-                    class="max-h-32 w-auto rounded-xl border border-white/[0.08] object-contain"
-                  />
+                  <div class="relative flex h-28 w-28 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#0b0f17]/80 p-2.5 shadow-xl shadow-black/50">
+                    <img
+                      src={project.media}
+                      alt={`${project.title} icon`}
+                      decoding="async"
+                      class="h-full w-full rounded-xl object-contain"
+                    />
+                  </div>
                 ) : (
                   <div class="flex w-full max-w-xs flex-col gap-2 rounded-lg border border-white/[0.08] bg-[#0b0f17]/95 p-3.5 font-mono text-xs">
                     <div class="flex items-center justify-between text-[11px] text-zinc-400">

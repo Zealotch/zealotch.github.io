@@ -15,6 +15,7 @@
   "version": "v2.8.0",
   "repoUrl": "https://github.com/Zealotch/ImmerseTL",
   "releaseUrl": "https://github.com/Zealotch/ImmerseTL/releases",
+  "media": "/media/immersetl.png",
   "highlights": [
     "Native YouTube closed-caption matching for tight subtitle synchronization",
     "Expressive tone animations and manga-style SFX presentation",

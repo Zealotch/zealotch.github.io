@@ -15,6 +15,7 @@
   "accentColor": "#f59e0b",
   "version": "v2.0.0",
   "repoUrl": "https://github.com/Zealotch/MediaForge",
+  "media": "/media/mediaforge.png",
   "highlights": [
     "Clean desktop interface for downloading and organizing audio & video playlists",
     "Seamless yt-dlp and FFmpeg integration with sensible presets",
