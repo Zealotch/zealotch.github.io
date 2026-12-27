@@ -1,0 +1,284 @@
+---
+const quickCommands = ['help', 'whoami', 'projects', 'stack', 'clear'];
+---
+
+<section
+  id="home"
+  class="mx-auto flex w-full max-w-6xl items-center px-6 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:min-h-[calc(100vh-4rem)]"
+>
+  <div class="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="flex flex-col items-start lg:col-span-6">
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1 font-mono text-[11px] tracking-widest text-sky-400 uppercase"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>
+        CS STUDENT // INDONESIA
+      </p>
+
+      <h1 class="mt-5 text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:text-6xl">
+        Zealotch
+      </h1>
+
+      <p class="mt-4 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
+        CS Student building browser extensions, desktop utilities, and automation tools.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="#projects"
+          data-hero-scroll
+          class="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-white"
+        >
+          <span>Explore Projects</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <a
+          href="https://github.com/Zealotch"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.02] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/[0.05] hover:text-white"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div
+        class="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0b0f17]/95 shadow-2xl shadow-black/50"
+      >
+        <div
+          class="flex items-center justify-between border-b border-white/[0.08] bg-white/[0.02] px-4 py-2.5"
+        >
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-zinc-700"></span>
+          </div>
+          <span class="font-mono text-xs text-zinc-500">guest@zealotch:~</span>
+          <span class="font-mono text-[11px] text-zinc-600">zsh</span>
+        </div>
+
+        <div
+          id="terminal-viewport"
+          data-lenis-prevent
+          class="h-[290px] cursor-text overflow-y-auto overscroll-contain p-4 font-mono text-xs leading-relaxed text-zinc-300 sm:h-[320px] sm:text-[13px]"
+        >
+          <div id="terminal-output" class="space-y-2" aria-live="polite">
+            <div class="text-zinc-500">
+              Zealotch Shell v2.0 — type <span class="text-sky-400">help</span> or tap a chip below.
+            </div>
+          </div>
+
+          <form id="terminal-form" class="mt-2.5 flex items-center gap-2" autocomplete="off">
+            <label for="terminal-input" class="shrink-0 text-sky-400 select-none">
+              guest@zealotch:~$
+            </label>
+            <input
+              id="terminal-input"
+              type="text"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              aria-label="Terminal command input"
+              class="w-full min-w-0 bg-transparent text-zinc-100 placeholder-zinc-600 focus:outline-none"
+              placeholder="help"
+            />
+          </form>
+        </div>
+
+        <div
+          class="flex flex-wrap items-center gap-1.5 border-t border-white/[0.08] bg-white/[0.015] px-4 py-2.5"
+          aria-label="Quick terminal commands"
+        >
+          <span class="mr-1 font-mono text-[11px] text-zinc-500">quick:</span>
+          {
+            quickCommands.map((cmd) => (
+              <button
+                type="button"
+                data-terminal-chip={cmd}
+                class="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-300 active:scale-[0.98]"
+              >
+                {cmd}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const viewport = document.getElementById('terminal-viewport');
+  const output = document.getElementById('terminal-output');
+  const form = document.getElementById('terminal-form') as HTMLFormElement | null;
+  const input = document.getElementById('terminal-input') as HTMLInputElement | null;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-terminal-chip]'));
+  const heroScroll = document.querySelector<HTMLAnchorElement>('[data-hero-scroll]');
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  heroScroll?.addEventListener('click', (event) => {
+    const href = heroScroll.getAttribute('href');
+    if (!href) return;
+    const target = document.querySelector<HTMLElement>(href);
+    if (!target) return;
+    event.preventDefault();
+    if (window.__lenis && !prefersReducedMotion) {
+      window.__lenis.scrollTo(target, { offset: -72 });
+    } else {
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+  });
+
+  const commandHistory: string[] = [];
+  let historyIndex = -1;
+
+  const COMMANDS: Record<string, string[]> = {
+    help: [
+      'Available commands:',
+      '  whoami    — profile & focus areas',
+      '  projects  — featured builds',
+      '  stack     — tools & languages',
+      '  clear     — reset terminal output',
+    ],
+    whoami: [
+      'Zealotch — Computer Science Student (Indonesia, UTC+7)',
+      'Focus: browser extensions (MV3), Windows desktop utilities, and workflow automation.',
+    ],
+    projects: [
+      '01. ImmerseTL     — YouTube subtitle translation extension (MV3)',
+      '02. TransChat     — YouTube live chat & comment translator (MV3)',
+      '03. MediaForge    — Desktop GUI wrapper for yt-dlp & FFmpeg',
+      '04. Aether Sleep  — Windows smart sleep/hibernate/shutdown utility',
+    ],
+    stack: [
+      'Languages : TypeScript, JavaScript, Python, PowerShell',
+      'Frontend  : Astro, Tailwind CSS, GSAP, Lenis',
+      'Platform  : Chrome/Firefox MV3, Windows API, FFmpeg, yt-dlp',
+    ],
+  };
+
+  const scrollTerminalToBottom = () => {
+    if (!viewport) return;
+    viewport.scrollTop = viewport.scrollHeight;
+  };
+
+  const appendEntry = (commandText: string, lines: string[], isError = false) => {
+    if (!output) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'space-y-1';
+
+    const cmdRow = document.createElement('div');
+    cmdRow.className = 'flex items-center gap-2';
+
+    const promptSpan = document.createElement('span');
+    promptSpan.className = 'text-sky-400';
+    promptSpan.textContent = 'guest@zealotch:~$';
+
+    const cmdSpan = document.createElement('span');
+    cmdSpan.className = 'text-zinc-100';
+    cmdSpan.textContent = commandText;
+
+    cmdRow.append(promptSpan, cmdSpan);
+    wrapper.appendChild(cmdRow);
+
+    lines.forEach((line) => {
+      const lineEl = document.createElement('div');
+      lineEl.className = isError ? 'pl-2 text-amber-400/90' : 'pl-2 whitespace-pre-wrap text-zinc-400';
+      lineEl.textContent = line;
+      wrapper.appendChild(lineEl);
+    });
+
+    output.appendChild(wrapper);
+    scrollTerminalToBottom();
+  };
+
+  const runCommand = (raw: string, focusInputAfter = true) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+
+    const normalized = trimmed.toLowerCase();
+    commandHistory.push(trimmed);
+    historyIndex = commandHistory.length;
+
+    if (normalized === 'clear') {
+      if (output) {
+        output.replaceChildren();
+        const notice = document.createElement('div');
+        notice.className = 'text-zinc-500';
+        notice.textContent = "Terminal cleared. Type 'help' to list commands.";
+        output.appendChild(notice);
+      }
+      scrollTerminalToBottom();
+    } else if (normalized in COMMANDS) {
+      appendEntry(trimmed, COMMANDS[normalized]);
+    } else {
+      appendEntry(
+        trimmed,
+        [`Command not found: "${trimmed}". Type 'help' to see available commands.`],
+        true
+      );
+    }
+
+    if (input) {
+      input.value = '';
+      if (focusInputAfter) {
+        input.focus({ preventScroll: true });
+      }
+    }
+  };
+
+  viewport?.addEventListener('click', () => {
+    const selection = window.getSelection()?.toString();
+    if (selection) return;
+    input?.focus({ preventScroll: true });
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!input) return;
+    runCommand(input.value, true);
+  });
+
+  input?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowUp') {
+      if (commandHistory.length === 0) return;
+      event.preventDefault();
+      historyIndex = Math.max(0, historyIndex - 1);
+      input.value = commandHistory[historyIndex] ?? '';
+    } else if (event.key === 'ArrowDown') {
+      if (commandHistory.length === 0) return;
+      event.preventDefault();
+      historyIndex = Math.min(commandHistory.length, historyIndex + 1);
+      input.value = commandHistory[historyIndex] ?? '';
+    }
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cmd = chip.dataset.terminalChip;
+      if (!cmd) return;
+      runCommand(cmd, false);
+    });
+  });
+</script>

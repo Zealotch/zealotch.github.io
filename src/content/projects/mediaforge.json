@@ -1,0 +1,25 @@
+{
+  "id": "mediaforge",
+  "title": "MediaForge",
+  "tagline": "Python desktop GUI wrapper for yt-dlp & FFmpeg with SHA256-verified updates.",
+  "story": "Memorizing long yt-dlp format flags and manually keeping FFmpeg binaries updated became tedious when archiving playlists for offline listening. MediaForge wraps that entire workflow into a clean portable Windows utility.",
+  "problemSolved": "Eliminates repetitive CLI boilerplate for audio and video playlist management while keeping external binaries safe and current through an automated in-app updater verified with SHA256 checksums.",
+  "stack": [
+    "Python",
+    "yt-dlp",
+    "FFmpeg",
+    "Desktop GUI",
+    "SHA256 Verification",
+    "Windows x64"
+  ],
+  "accentColor": "#f59e0b",
+  "version": "v2.0.0",
+  "repoUrl": "https://github.com/Zealotch/MediaForge",
+  "highlights": [
+    "Clean desktop interface for downloading and organizing audio & video playlists",
+    "Seamless yt-dlp and FFmpeg integration with sensible presets",
+    "In-app binary updater with strict SHA256 integrity verification",
+    "Packaged as a portable Windows x64 executable with zero system clutter"
+  ],
+  "order": 3
+}

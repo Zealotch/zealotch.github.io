@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Zealotch — CS Student & Toolmaker',
+  description = 'Computer Science Student building browser extensions, desktop utilities, and automation tools.',
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://zealotch.github.io');
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="canonical" href={canonicalUrl.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl.href} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+  </head>
+  <body class="bg-[#09090b] text-zinc-100 antialiased selection:text-white">
+    <div id="ambient-glow" class="ambient-glow" aria-hidden="true"></div>
+    <div class="relative z-10 flex min-h-screen flex-col">
+      <slot />
+    </div>
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      import Lenis from 'lenis';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion) {
+        const lenis = new Lenis({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+
+        window.__lenis = lenis;
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const target = event.target as HTMLElement | null;
+          const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+          if (!anchor) return;
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const section = document.querySelector(href) as HTMLElement | null;
+          if (!section) return;
+          event.preventDefault();
+          lenis.scrollTo(section, { offset: -72 });
+        });
+      }
+    </script>
+  </body>
+</html>

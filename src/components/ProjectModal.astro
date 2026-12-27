@@ -1,0 +1,355 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>['data'][];
+}
+
+const { projects } = Astro.props;
+const serializedProjects = JSON.stringify(projects);
+---
+
+<div
+  id="project-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-project-title"
+  aria-hidden="true"
+  data-open="false"
+  data-lenis-prevent
+  class="fixed inset-0 z-50 hidden items-center justify-center overscroll-contain p-4 sm:p-6"
+>
+  <div
+    id="project-modal-backdrop"
+    class="fixed inset-0 overscroll-contain bg-black/75 backdrop-blur-sm transition-opacity duration-200"
+  ></div>
+
+  <div
+    id="project-modal-panel"
+    class="relative z-10 flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0b0f17] shadow-2xl shadow-black/70"
+  >
+    <div
+      id="modal-accent-bar"
+      class="h-1 w-full shrink-0"
+      style="background-color: #38bdf8;"
+      aria-hidden="true"
+    ></div>
+
+    <div class="flex items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-5">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 id="modal-project-title" class="text-xl font-bold tracking-tight text-zinc-50 sm:text-2xl">
+            Project
+          </h3>
+          <span
+            id="modal-project-version"
+            class="hidden rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-zinc-300"
+          ></span>
+        </div>
+        <p id="modal-project-tagline" class="mt-1 text-sm text-zinc-400"></p>
+      </div>
+
+      <button
+        id="project-modal-close"
+        type="button"
+        aria-label="Close project details"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02] text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div
+      id="project-modal-scroll"
+      data-lenis-prevent
+      class="flex-1 space-y-6 overflow-y-auto overscroll-contain px-6 py-5"
+    >
+      <div
+        id="modal-media-wrap"
+        class="hidden items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-[#09090b] p-5"
+      >
+        <img
+          id="modal-project-media"
+          alt=""
+          class="max-h-44 w-auto rounded-xl object-contain"
+        />
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">
+          Why did I build this?
+        </h4>
+        <p id="modal-project-story" class="mt-2 text-sm leading-relaxed text-zinc-300"></p>
+      </div>
+
+      <div id="modal-problem-box" class="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+        <h4 class="font-mono text-[11px] tracking-wider text-zinc-400 uppercase">Problem Solved</h4>
+        <p id="modal-project-problem" class="mt-1.5 text-sm leading-relaxed text-zinc-200"></p>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">Key Highlights</h4>
+        <ul id="modal-project-highlights" class="mt-2.5 space-y-2 text-sm text-zinc-300"></ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">Tech Stack</h4>
+        <div id="modal-project-stack" class="mt-2.5 flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-white/[0.015] px-6 py-4">
+      <span class="font-mono text-[11px] text-zinc-500">Press Esc to close</span>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          id="modal-project-release"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.02] px-4 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/25 hover:text-white"
+        >
+          <span>Download / Releases</span>
+        </a>
+        <a
+          id="modal-project-repo"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-white"
+        >
+          <span>View Repository</span>
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="projects-modal-data" type="application/json" set:html={serializedProjects} />
+
+<script>
+  import gsap from 'gsap';
+
+  interface ProjectItem {
+    id: string;
+    title: string;
+    tagline: string;
+    story: string;
+    problemSolved: string;
+    stack: string[];
+    accentColor: string;
+    version?: string;
+    repoUrl: string;
+    releaseUrl?: string;
+    media?: string;
+    highlights: string[];
+    order: number;
+  }
+
+  const dataScript = document.getElementById('projects-modal-data');
+  const projects: ProjectItem[] = dataScript?.textContent ? JSON.parse(dataScript.textContent) : [];
+  const projectMap = new Map(projects.map((p) => [p.id, p]));
+
+  const modal = document.getElementById('project-modal');
+  const backdrop = document.getElementById('project-modal-backdrop');
+  const panel = document.getElementById('project-modal-panel');
+  const scrollArea = document.getElementById('project-modal-scroll');
+  const closeBtn = document.getElementById('project-modal-close') as HTMLButtonElement | null;
+
+  const accentBar = document.getElementById('modal-accent-bar');
+  const titleEl = document.getElementById('modal-project-title');
+  const versionEl = document.getElementById('modal-project-version');
+  const taglineEl = document.getElementById('modal-project-tagline');
+  const mediaWrap = document.getElementById('modal-media-wrap');
+  const mediaImg = document.getElementById('modal-project-media') as HTMLImageElement | null;
+  const storyEl = document.getElementById('modal-project-story');
+  const problemBox = document.getElementById('modal-problem-box');
+  const problemEl = document.getElementById('modal-project-problem');
+  const highlightsEl = document.getElementById('modal-project-highlights');
+  const stackEl = document.getElementById('modal-project-stack');
+  const repoLink = document.getElementById('modal-project-repo') as HTMLAnchorElement | null;
+  const releaseLink = document.getElementById('modal-project-release') as HTMLAnchorElement | null;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lastTrigger: HTMLElement | null = null;
+  let isOpen = false;
+
+  const populateModal = (project: ProjectItem) => {
+    if (accentBar) accentBar.style.backgroundColor = project.accentColor;
+    if (titleEl) titleEl.textContent = project.title;
+    if (taglineEl) taglineEl.textContent = project.tagline;
+    if (storyEl) storyEl.textContent = project.story;
+    if (problemEl) problemEl.textContent = project.problemSolved;
+    if (problemBox) problemBox.style.borderLeft = `2px solid ${project.accentColor}`;
+
+    if (versionEl) {
+      if (project.version) {
+        versionEl.textContent = project.version;
+        versionEl.classList.remove('hidden');
+      } else {
+        versionEl.classList.add('hidden');
+      }
+    }
+
+    if (mediaWrap && mediaImg) {
+      if (project.media) {
+        mediaImg.src = project.media;
+        mediaImg.alt = `${project.title} preview`;
+        mediaWrap.style.background = `radial-gradient(circle at 50% 40%, ${project.accentColor}22 0%, transparent 72%)`;
+        mediaWrap.classList.remove('hidden');
+        mediaWrap.classList.add('flex');
+      } else {
+        mediaImg.removeAttribute('src');
+        mediaImg.alt = '';
+        mediaWrap.classList.add('hidden');
+        mediaWrap.classList.remove('flex');
+      }
+    }
+
+    if (highlightsEl) {
+      highlightsEl.replaceChildren();
+      project.highlights.forEach((item) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+
+        const dot = document.createElement('span');
+        dot.className = 'mt-2 h-1.5 w-1.5 shrink-0 rounded-full';
+        dot.style.backgroundColor = project.accentColor;
+
+        const text = document.createElement('span');
+        text.textContent = item;
+
+        li.append(dot, text);
+        highlightsEl.appendChild(li);
+      });
+    }
+
+    if (stackEl) {
+      stackEl.replaceChildren();
+      project.stack.forEach((tech) => {
+        const badge = document.createElement('span');
+        badge.className =
+          'rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300';
+        badge.textContent = tech;
+        stackEl.appendChild(badge);
+      });
+    }
+
+    if (repoLink) {
+      repoLink.href = project.repoUrl;
+    }
+
+    if (releaseLink) {
+      if (project.releaseUrl) {
+        releaseLink.href = project.releaseUrl;
+        releaseLink.classList.remove('hidden');
+        releaseLink.classList.add('inline-flex');
+      } else {
+        releaseLink.classList.add('hidden');
+        releaseLink.classList.remove('inline-flex');
+      }
+    }
+
+    if (scrollArea) scrollArea.scrollTop = 0;
+  };
+
+  const openModal = (projectId: string, triggerEl: HTMLElement | null) => {
+    const project = projectMap.get(projectId);
+    if (!project || !modal) return;
+
+    lastTrigger = triggerEl;
+    populateModal(project);
+
+    isOpen = true;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    modal.dataset.open = 'true';
+    modal.setAttribute('aria-hidden', 'false');
+
+    window.__lenis?.stop();
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
+    if (!prefersReducedMotion && backdrop && panel) {
+      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' });
+      gsap.fromTo(
+        panel,
+        { opacity: 0, y: 14, scale: 0.98 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: 'power2.out' }
+      );
+    }
+
+    closeBtn?.focus();
+  };
+
+  const closeModal = () => {
+    if (!isOpen || !modal) return;
+    isOpen = false;
+
+    const finalize = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.dataset.open = 'false';
+      modal.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      window.__lenis?.start();
+      lastTrigger?.focus();
+      lastTrigger = null;
+    };
+
+    if (!prefersReducedMotion && backdrop && panel) {
+      gsap.to(backdrop, { opacity: 0, duration: 0.16, ease: 'power2.in' });
+      gsap.to(panel, {
+        opacity: 0,
+        y: 10,
+        scale: 0.98,
+        duration: 0.16,
+        ease: 'power2.in',
+        onComplete: finalize,
+      });
+    } else {
+      finalize();
+    }
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const trigger = target?.closest<HTMLElement>('[data-open-project]');
+    if (!trigger) return;
+    const projectId = trigger.dataset.openProject;
+    if (!projectId) return;
+    openModal(projectId, trigger);
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  backdrop?.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen) {
+      event.preventDefault();
+      closeModal();
+    }
+  });
+</script>

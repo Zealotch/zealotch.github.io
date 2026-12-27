@@ -1,0 +1,27 @@
+{
+  "id": "aether-sleep",
+  "title": "Aether Sleep",
+  "tagline": "Smart Windows sleep, hibernate, and shutdown scheduler with tray integration.",
+  "story": "Leaving a laptop running overnight for large game downloads often ended in two ways: waking up to an overheated machine, or Windows cutting power mid-download because a dumb countdown timer expired.",
+  "problemSolved": "Monitors network and CPU activity before executing scheduled sleep, hibernate, or shutdown actions—pausing power transitions until active downloads finish, tucked cleanly into the Windows system tray.",
+  "stack": [
+    "Python",
+    "Eel",
+    "Windows API",
+    "PowerShell",
+    "System Tray",
+    "HTML / CSS / JS"
+  ],
+  "accentColor": "#34d399",
+  "version": "v2.0.0",
+  "repoUrl": "https://github.com/Zealotch/AetherSleep",
+  "releaseUrl": "https://github.com/Zealotch/AetherSleep/releases",
+  "media": "/media/aether-sleep.png",
+  "highlights": [
+    "Smart triggers detect active network and CPU workloads before powering down",
+    "Supports sleep, hibernate, and full shutdown schedules natively on Windows",
+    "Background system tray integration with safe auto-exit controls",
+    "Lightweight Python + Eel interface designed for quick late-night use"
+  ],
+  "order": 4
+}

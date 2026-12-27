@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --bg-base: #09090b;
+  --bg-surface: #0b0f17;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent-glow: #38bdf8;
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--bg-base);
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  overflow-x: clip;
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-glow::before {
+  content: "";
+  position: absolute;
+  top: -18vh;
+  left: 50%;
+  width: min(92vw, 1100px);
+  height: min(68vh, 680px);
+  transform: translate3d(-50%, 0, 0);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--accent-glow) 13%, transparent) 0%,
+    color-mix(in srgb, var(--accent-glow) 4%, transparent) 42%,
+    transparent 74%
+  );
+  transition: background 0.7s ease;
+  will-change: transform, opacity;
+}
+
+.surface-card {
+  background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  border: 1px solid var(--border-subtle);
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent-glow) 30%, transparent);
+  color: #fafafa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .ambient-glow::before {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

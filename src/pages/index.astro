@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroTerminal from '../components/HeroTerminal.astro';
+import ProjectStage from '../components/ProjectStage.astro';
+import ProjectModal from '../components/ProjectModal.astro';
+import BentoHobbies from '../components/BentoHobbies.astro';
+import FooterContact from '../components/FooterContact.astro';
+import LiveClockWidget from '../components/LiveClockWidget.astro';
+
+const projectEntries = await getCollection('projects');
+const projects = projectEntries.map((entry) => entry.data).sort((a, b) => a.order - b.order);
+---
+
+<BaseLayout>
+  <Navbar />
+
+  <main class="flex-1">
+    <HeroTerminal />
+    <ProjectStage projects={projects} />
+    <BentoHobbies />
+  </main>
+
+  <FooterContact />
+
+  <ProjectModal projects={projects} />
+  <LiveClockWidget />
+</BaseLayout>

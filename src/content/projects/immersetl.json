@@ -1,0 +1,25 @@
+{
+  "id": "immersetl",
+  "title": "ImmerseTL",
+  "tagline": "Expressive YouTube subtitle translation extension built on Manifest V3.",
+  "story": "Standard browser auto-translate strips away pacing, comedic timing, and tone from Japanese and international YouTube videos. ImmerseTL was built to make translated captions feel closer to fansubbed cinema rather than robotic plain-text overlays.",
+  "problemSolved": "Replaces flat, jarring YouTube auto-translated subtitles with synchronized native closed-caption matching, expressive tone animations, a readable cinema bottom scrim, and manga-style SFX styling without hurting video playback performance.",
+  "stack": [
+    "TypeScript",
+    "Manifest V3",
+    "YouTube Player DOM",
+    "CSS Animations",
+    "Chrome / Edge"
+  ],
+  "accentColor": "#38bdf8",
+  "version": "v2.8.0",
+  "repoUrl": "https://github.com/Zealotch/ImmerseTL",
+  "releaseUrl": "https://github.com/Zealotch/ImmerseTL/releases",
+  "highlights": [
+    "Native YouTube closed-caption matching for tight subtitle synchronization",
+    "Expressive tone animations and manga-style SFX presentation",
+    "Cinema bottom scrim layer for effortless subtitle legibility over bright scenes",
+    "Lightweight Manifest V3 content script architecture with minimal frame overhead"
+  ],
+  "order": 1
+}

@@ -1,0 +1,25 @@
+{
+  "id": "transchat",
+  "title": "TransChat",
+  "tagline": "Real-time YouTube live chat, comment, and metadata translator for Edge & Firefox.",
+  "story": "Following fast-moving Japanese VTuber and gaming livestreams meant constantly switching tabs to look up slang and community jokes. TransChat brings instant, context-aware translation right inside YouTube's chat and comment streams.",
+  "problemSolved": "Bridges language barriers in live chats, comments, and video titles/descriptions by pairing Google Translate and Gemini API with a built-in gaming and VTuber glossary so community terms aren't mangled into literal gibberish.",
+  "stack": [
+    "TypeScript",
+    "Manifest V3",
+    "Edge & Firefox",
+    "Gemini API",
+    "Google Translate",
+    "CI/CD"
+  ],
+  "accentColor": "#818cf8",
+  "version": "v2.0.0",
+  "repoUrl": "https://github.com/Zealotch/TransChat",
+  "highlights": [
+    "Translates YouTube live chat, comment threads, video titles, and descriptions in place",
+    "Dual translation backends supporting Google Translate and Gemini API",
+    "Built-in gaming & VTuber glossary for accurate community slang",
+    "Backed by automated unit tests and CI/CD pipelines across Edge and Firefox MV3"
+  ],
+  "order": 2
+}
