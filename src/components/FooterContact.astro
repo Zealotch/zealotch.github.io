@@ -1,4 +1,10 @@
 ---
+interface Props {
+  syncedAtWib?: string;
+}
+
+const { syncedAtWib } = Astro.props;
+
 const GITHUB_URL = 'https://github.com/Zealotch';
 const DISCORD_USERNAME = 'zealotch';
 const EMAIL_ADDRESS = 'zhaqialrama@gmail.com';
@@ -149,10 +155,14 @@ const EMAIL_ADDRESS = 'zhaqialrama@gmail.com';
 
 <footer class="border-t border-white/[0.08] bg-[#09090b] py-10">
   <div
-    class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-xs text-zinc-500 sm:flex-row"
+    class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 text-xs text-zinc-500 sm:flex-row"
   >
     <p>© 2026 Zealotch</p>
-    <p class="font-mono text-zinc-500">Built with Astro, Tailwind &amp; GSAP</p>
+    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-zinc-500">
+      {syncedAtWib && <span>Synced with GitHub · {syncedAtWib}</span>}
+      {syncedAtWib && <span aria-hidden="true" class="text-zinc-700">/</span>}
+      <span>Built with Astro, Tailwind &amp; GSAP</span>
+    </div>
   </div>
 </footer>
 

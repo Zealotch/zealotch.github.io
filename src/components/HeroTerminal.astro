@@ -1,5 +1,17 @@
 ---
-const quickCommands = ['help', 'whoami', 'projects', 'stack', 'clear'];
+interface Props {
+  githubSummary: {
+    handle: string;
+    url: string;
+    publicRepos: number | null;
+    totalProjectStars: number | null;
+    syncedAtWib: string;
+  };
+}
+
+const { githubSummary } = Astro.props;
+const quickCommands = ['help', 'whoami', 'projects', 'github', 'stack', 'clear'];
+const serializedGitHub = JSON.stringify(githubSummary);
 ---
 
 <section
@@ -108,13 +120,13 @@ const quickCommands = ['help', 'whoami', 'projects', 'stack', 'clear'];
           class="flex flex-wrap items-center gap-1.5 border-t border-white/[0.08] bg-white/[0.015] px-4 py-2.5"
           aria-label="Quick terminal commands"
         >
-          <span class="mr-1 font-mono text-[11px] text-zinc-500">quick:</span>
+          <span class="mr-0.5 font-mono text-[11px] text-zinc-500">quick:</span>
           {
             quickCommands.map((cmd) => (
               <button
                 type="button"
                 data-terminal-chip={cmd}
-                class="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-300 active:scale-[0.98]"
+                class="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-300 active:scale-[0.98]"
               >
                 {cmd}
               </button>
@@ -125,6 +137,8 @@ const quickCommands = ['help', 'whoami', 'projects', 'stack', 'clear'];
     </div>
   </div>
 </section>
+
+<script id="terminal-github-data" type="application/json" set:html={serializedGitHub} />
 
 <script>
   const viewport = document.getElementById('terminal-viewport');
@@ -149,6 +163,23 @@ const quickCommands = ['help', 'whoami', 'projects', 'stack', 'clear'];
     }
   });
 
+  const githubDataScript = document.getElementById('terminal-github-data');
+  const githubSummary: {
+    handle: string;
+    url: string;
+    publicRepos: number | null;
+    totalProjectStars: number | null;
+    syncedAtWib: string;
+  } = githubDataScript?.textContent
+    ? JSON.parse(githubDataScript.textContent)
+    : {
+        handle: 'Zealotch',
+        url: 'https://github.com/Zealotch',
+        publicRepos: null,
+        totalProjectStars: null,
+        syncedAtWib: '',
+      };
+
   const commandHistory: string[] = [];
   let historyIndex = -1;
 
@@ -157,6 +188,7 @@ const quickCommands = ['help', 'whoami', 'projects', 'stack', 'clear'];
       'Available commands:',
       '  whoami    — profile & focus areas',
       '  projects  — featured builds',
+      '  github    — synced GitHub snapshot',
       '  stack     — tools & languages',
       '  clear     — reset terminal output',
     ],
@@ -169,6 +201,13 @@ const quickCommands = ['help', 'whoami', 'projects', 'stack', 'clear'];
       '02. TransChat     — YouTube live chat & comment translator (MV3)',
       '03. MediaForge    — Desktop GUI wrapper for yt-dlp & FFmpeg',
       '04. Aether Sleep  — Windows smart sleep/hibernate/shutdown utility',
+    ],
+    github: [
+      `Handle       : @${githubSummary.handle}`,
+      `Public Repos : ${githubSummary.publicRepos ?? 'unavailable'}`,
+      `Project Stars: ${githubSummary.totalProjectStars ?? 'unavailable'}`,
+      `Last Sync    : ${githubSummary.syncedAtWib || 'build-time'} (WIB)`,
+      `Profile      : ${githubSummary.url.replace(/^https?:\/\//, '')}`,
     ],
     stack: [
       'Languages : TypeScript, JavaScript, Python, PowerShell',

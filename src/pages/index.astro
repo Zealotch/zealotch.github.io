@@ -8,22 +8,32 @@ import ProjectModal from '../components/ProjectModal.astro';
 import BentoHobbies from '../components/BentoHobbies.astro';
 import FooterContact from '../components/FooterContact.astro';
 import LiveClockWidget from '../components/LiveClockWidget.astro';
+import { syncProjectsWithGitHub } from '../lib/github';
 
 const projectEntries = await getCollection('projects');
-const projects = projectEntries.map((entry) => entry.data).sort((a, b) => a.order - b.order);
+const baseProjects = projectEntries.map((entry) => entry.data).sort((a, b) => a.order - b.order);
+const githubSync = await syncProjectsWithGitHub(baseProjects);
 ---
 
 <BaseLayout>
   <Navbar />
 
   <main class="flex-1">
-    <HeroTerminal />
-    <ProjectStage projects={projects} />
+    <HeroTerminal
+      githubSummary={{
+        handle: githubSync.profile.handle,
+        url: githubSync.profile.url,
+        publicRepos: githubSync.profile.publicRepos,
+        totalProjectStars: githubSync.totalProjectStars,
+        syncedAtWib: githubSync.syncedAtWib,
+      }}
+    />
+    <ProjectStage projects={githubSync.projects} />
     <BentoHobbies />
   </main>
 
-  <FooterContact />
+  <FooterContact syncedAtWib={githubSync.syncedAtWib} />
 
-  <ProjectModal projects={projects} />
+  <ProjectModal projects={githubSync.projects} />
   <LiveClockWidget />
 </BaseLayout>
